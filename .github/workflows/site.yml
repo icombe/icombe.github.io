@@ -31,7 +31,7 @@ jobs:
           mkdir _site
           cp -r index.html 404.html styles.css robots.txt sitemap.xml assets _site/
 
-      # Config turns off doctype-style only: Prettier writes <!doctype html> in lowercase.
+      # Config follows Prettier: lowercase <!doctype html> and self-closing void tags.
       - name: Validate HTML
         run: npx --yes html-validate@11.23.0 --config .github/htmlvalidate.json _site/*.html
 
