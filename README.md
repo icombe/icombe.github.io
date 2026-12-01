@@ -49,4 +49,4 @@ A push to `main` deploys to GitHub Pages, only after the checks pass. The Pages 
 
 ## License
 
-[MIT](LICENSE)
+The code is [MIT licensed](LICENSE). The license does not cover the headshot (`assets/ian-combe.webp`) or the page text, including where they appear in other images: © 2026 Ian Combe, all rights reserved.
