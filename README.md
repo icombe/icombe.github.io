@@ -2,7 +2,7 @@
 
 Source for Ian Combe's one-page portfolio: https://icombe.github.io/
 
-![Screenshot of the home page in light mode](docs/screenshot.png)
+![Screenshot of the home page in dark mode](docs/screenshot.png)
 
 Plain HTML and CSS. No framework and no build step. The only executable JavaScript is a short inline script for the Save as PDF button.
 
