@@ -2,7 +2,7 @@
 
 Source for Ian Combe's one-page portfolio: https://icombe.github.io/
 
-![Screenshot of the home page in light mode](docs/screenshot.png)
+![Screenshot of the home page in dark mode](docs/screenshot.png)
 
 Plain HTML and CSS. No framework and no build step. The only executable JavaScript is a short inline script for the Save as PDF button.
 
@@ -49,4 +49,4 @@ A push to `main` deploys to GitHub Pages, only after the checks pass. The Pages 
 
 ## License
 
-[MIT](LICENSE)
+The code is [MIT licensed](LICENSE). The license does not cover the headshot (`assets/ian-combe.webp`) or the page text, including where they appear in other images: © 2026 Ian Combe, all rights reserved.
