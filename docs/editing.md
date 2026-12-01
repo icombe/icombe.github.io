@@ -70,4 +70,5 @@ Sections, top to bottom: Now, Experience, Projects, Skills, Education.
 1. Reload the page in light and dark mode and at phone width.
 2. Confirm no new executable `<script>` was added beyond the Save as PDF one (the JSON-LD `application/ld+json` block in `<head>` is data and stays; keep it in sync with the visible content) and total size is still small (`du -sh` on the repo root files, excluding `.git`).
 3. Print preview (Ctrl+P) still fits one Letter page.
-4. Commit with a conventional message, for example `content: add project X`.
+4. Format with the Prettier command in the README (`--write`). CI rejects void tags that do not self-close: write `<br />`, not `<br>`.
+5. Commit with a conventional message, for example `content: add project X`.
