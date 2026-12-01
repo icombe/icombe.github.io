@@ -1,0 +1,17 @@
+# Local notes and tooling
+.claude/
+CLAUDE.md
+HANDOFF.md
+docs/design.md
+.playwright-mcp/
+
+# CI output
+_site/
+.lighthouseci/
+lhci-reports/
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+*.sw?
