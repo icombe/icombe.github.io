@@ -163,19 +163,22 @@ body {
   position: relative;
   isolation: isolate;
 }
-.site-header::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -6rem calc(50% - 50vw) -2rem;
-  background: var(--accent);
-  opacity: 0.16;
-  mask:
-    url("/assets/contours.svg") right center / cover no-repeat,
-    linear-gradient(to right, transparent 25%, #000 75%),
-    linear-gradient(to bottom, #000 55%, transparent);
-  mask-composite: intersect;
-  pointer-events: none;
+/* Without mask support the layer would be a flat tint, so it is skipped */
+@supports (mask-composite: intersect) {
+  .site-header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -6rem calc(50% - 50vw) -2rem;
+    background: var(--accent);
+    opacity: 0.16;
+    mask:
+      url("/assets/contours.svg") right center / cover no-repeat,
+      linear-gradient(to right, transparent 25%, #000 75%),
+      linear-gradient(to bottom, #000 55%, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
 }
 
 /* 5. SECTIONS -----------------------------------------------------------
@@ -390,7 +393,7 @@ main:has(.node[data-skill="react"]:hover) .entry:not([data-skills~="react"]),
 main:has(.node[data-skill="mysql"]:hover) .entry:not([data-skills~="mysql"]),
 main:has(.node[data-skill="sqlserver"]:hover) .entry:not([data-skills~="sqlserver"]),
 main:has(.node[data-skill="gitlab"]:hover) .entry:not([data-skills~="gitlab"]) {
-  opacity: 0.3;
+  opacity: 0.5;
 }
 main:has(.node[data-skill="python"]:hover) .entry[data-skills~="python"] .entry__title,
 main:has(.node[data-skill="sql"]:hover) .entry[data-skills~="sql"] .entry__title,
