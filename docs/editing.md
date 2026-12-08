@@ -38,7 +38,7 @@ Each can be given to Claude as one prompt. Claude should read this file first.
 
 ## Section pattern
 
-Sections in the HTML: Skills, Experience, Projects, Education. On wide screens Skills shows first as the stack map; on phones and in print, CSS `order` moves it after Projects as the plain text list.
+Sections in the HTML and on screen: Experience, Projects, Skills, Education.
 
 ```html
 <section class="section" aria-labelledby="ID">
@@ -47,13 +47,14 @@ Sections in the HTML: Skills, Experience, Projects, Education. On wide screens S
 </section>
 ```
 
-## Skills map and highlighting
+## Skill picker
 
-The Skills section holds two versions of the same list: `.skills-text` (phones, print, screen readers) and the `svg.stack-map` (wide screens, `aria-hidden`). Keep them in sync.
+The Skills section holds two versions of the same list: the `form.skill-picker` of checkboxes (screen) and `.skills-text` (print only). Keep them in sync.
 
-- Each map skill is a `<g class="node" data-skill="key">`. Each `<article class="entry">` lists the skills it used in `data-skills="key key"`.
-- Hovering a node fades entries without that key; hovering an entry lights its nodes. The selectors are written out per key in `styles.css` (section 7b), so a **new key needs its own lines there**. Nodes with no matching entry get no `data-skill`.
-- Draw a link in `.stack-map__links` only where one role or project on the page used both skills.
+- Each skill is `<label><input type="checkbox" value="key" />Label</label>`. Each `<article class="entry">` lists the skills it used in `data-skills="key key"`.
+- Ticking skills fades entries that used none of them (OR, not AND); hovering an entry lights its labels. No JavaScript: it is CSS `:has()` with the selectors written out per key in `styles.css` (section 7b), so a **new key needs a line in both selector lists there**.
+- A skill no entry used goes in as `<span class="skill-picker__plain">` so it isn't a dead toggle.
+- "Clear selection" is a plain `<button type="reset">`; the form submits nothing.
 
 ## Header contours
 
