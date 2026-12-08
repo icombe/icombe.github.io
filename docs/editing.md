@@ -47,14 +47,14 @@ Sections in the HTML and on screen: Experience, Projects, Skills, Education.
 </section>
 ```
 
-## Skill picker
+## Skill map
 
-The Skills section holds two versions of the same list: the `form.skill-picker` of checkboxes (screen) and `.skills-text` (print only). Keep them in sync.
+The Skills section holds two versions of the same list: the `.skill-map` of radios (screen) and `.skills-text` (print only). Keep them in sync.
 
-- Each skill is `<label><input type="checkbox" value="key" />Label</label>`. Each `<article class="entry">` lists the skills it used in `data-skills="key key"`.
-- Ticking skills mutes entries that used none of them to `--muted` (OR, not AND; not opacity, which fails AA contrast); hovering an entry lights its labels. No JavaScript: it is CSS `:has()` with the selectors written out per key in `styles.css` (section 7b), so a **new key needs a line in both selector lists there**.
-- A skill no entry used goes in as `<span class="skill-picker__plain">` so it isn't a dead toggle.
-- "Clear selection" is a plain `<button type="reset">`; the form submits nothing.
+- Each skill is a `<span class="skill" style="--x:…;--y:…">` holding `<input type="radio" name="skill" id="s-key" value="key" />`, its `<label>`, and an empty `.skill__off` label for the hidden `#skill-none` radio. Copy an existing one. Each `<article class="entry">` lists the skills it used in `data-skills="key key"`.
+- One skill at a time. Selecting it mutes the other skills and every entry that didn't use it to `--muted` (not opacity, which fails AA); lit entries get an accent date. Clicking it again clicks its `.skill__off` overlay, which checks "No skill" and clears it. Hovering an entry lights its skills. A skill no entry used (PostgreSQL) still selects and simply mutes everything.
+- No JavaScript: CSS `:has()` with selectors written out per key in `styles.css` (section 7b), so a **new key needs a line in the hover and relight lists there** (and in the link list if it has lines).
+- Positions: `--x`/`--y` are rem; the `<svg class="skill-links">` uses the same grid in px (rem × 16). Each link `<path>` has `k-key` classes for both ends. The map needs 34rem; narrower, it falls back to wrapped groups with no lines (a container query).
 
 ## Header contours
 
