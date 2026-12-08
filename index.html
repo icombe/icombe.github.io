@@ -424,13 +424,17 @@
         const start = performance.now();
         const step = (now) => {
           if (id !== glide) return;
-          const t = Math.min((now - start) / 700, 1);
+          const t = Math.min(Math.max(0, (now - start) / 700), 1);
           const ease = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-          scrollTo({ top: from + (to - from) * ease, behavior: "instant" });
+          scrollTo(0, from + (to - from) * ease);
           if (t < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
       });
+      // The reader's own wheel, touch or key scrolling stops a glide in progress.
+      for (const type of ["wheel", "touchstart", "keydown"]) {
+        addEventListener(type, () => glide++, { passive: true });
+      }
     </script>
   </body>
 </html>
