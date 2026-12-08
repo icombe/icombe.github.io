@@ -2,13 +2,13 @@
 
 The site is plain files. No build step: save and reload.
 
-| File                        | What it holds                                                       |
-| --------------------------- | ------------------------------------------------------------------- |
-| `index.html`                | All content, in commented blocks                                    |
-| `styles.css`                | All styling. Tokens in section 1, dark mode in section 2            |
-| `404.html`                  | Not-found page (its home link stays in the same tab on purpose)     |
-| `assets/`                   | Headshot (`ian-combe.webp`), social image (`og.png`), `favicon.svg` |
-| `robots.txt`, `sitemap.xml` | Crawler hints; bump `<lastmod>` in the sitemap on content changes   |
+| File                        | What it holds                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------ |
+| `index.html`                | All content, in commented blocks                                                           |
+| `styles.css`                | All styling. Tokens in section 1, dark mode in section 2                                   |
+| `404.html`                  | Not-found page (its home link stays in the same tab on purpose)                            |
+| `assets/`                   | Headshot (`ian-combe.webp`), social image (`og.png`), `favicon.svg`, header `contours.svg` |
+| `robots.txt`, `sitemap.xml` | Crawler hints; bump `<lastmod>` in the sitemap on content changes                          |
 
 Preview: `python3 -m http.server 8000`, then open http://localhost:8000.
 
@@ -16,9 +16,8 @@ Preview: `python3 -m http.server 8000`, then open http://localhost:8000.
 
 - Use only facts Ian supplied. If something is missing, ask. No employer internals.
 - Every `<a>` has `target="_blank" rel="noopener noreferrer"`, except the 404 home link.
-- Four type sizes only (`--step-0` to `--step-3`). System fonts. No trackers. The only script is the Save as PDF one at the end of `index.html`; add no other.
+- Four type sizes only (`--step-0` to `--step-3`). System fonts. No trackers. The only script is the inline one at the end of `index.html` (Save as PDF, and the skill-click scroll); add no other.
 - Text contrast stays at or above 4.5:1 in light and dark.
-- Update the Now stamp (`<p class="stamp">`) when Now changes.
 - Update the footer's "Last updated" date (`<time datetime>` and its visible text) and the sitemap `<lastmod>` whenever content changes.
 - Total page weight stays under 300 KB.
 
@@ -29,7 +28,7 @@ Each can be given to Claude as one prompt. Claude should read this file first.
 | Change                   | Example prompt                                                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | Add a project            | "Add a project to Projects: name, date, stack, 2-3 bullets, optional link." Copy one `<article class="entry">`.                 |
-| Edit the current role    | "Update the Now section to say ..." Edit the `.lede` block and the `.stamp` month. Keep the Experience entry in step.           |
+| Edit the current role    | "Update the Sedna entry to say ..." Edit the first `<article class="entry">` in Experience.                                     |
 | Add or reorder a section | "Add a section called X after Skills." Copy a `<section class="section">`; keep the `aria-labelledby` and heading `id` matched. |
 | Change a color           | "Make the accent green." Edit `--accent` (light) and its dark value, then recheck contrast.                                     |
 | Change the font          | Edit `--font`. System stacks only (currently a serif stack).                                                                    |
@@ -39,7 +38,7 @@ Each can be given to Claude as one prompt. Claude should read this file first.
 
 ## Section pattern
 
-Sections, top to bottom: Now, Experience, Projects, Skills, Education.
+Sections in the HTML and on screen: Experience, Projects, Skills, Education.
 
 ```html
 <section class="section" aria-labelledby="ID">
@@ -48,10 +47,23 @@ Sections, top to bottom: Now, Experience, Projects, Skills, Education.
 </section>
 ```
 
+## Skill map
+
+The Skills section holds two versions of the same list: the `.skill-map` of radios (screen) and `.skills-text` (print only). Keep them in sync.
+
+- Each skill is a `<span class="skill" style="--x:…;--y:…">` holding `<input type="radio" name="skill" id="s-key" value="key" />`, its `<label>`, and an empty `.skill__off` label for the hidden `#skill-none` radio. Copy an existing one. Each `<article class="entry">` lists the skills it used in `data-skills="key key"`.
+- One skill at a time. Selecting it mutes the other skills and every entry that didn't use it to `--muted` (not opacity, which fails AA); lit entries get an accent date. Clicking it again clicks its `.skill__off` overlay, which checks "No skill" and clears it. Hovering an entry lights its skills. A skill no entry used (PostgreSQL) still selects and simply mutes everything.
+- Selecting and highlighting need no JavaScript. With it, a mouse or touch click on a skill scrolls (after 400 ms, smoothly unless reduced motion is set) to the first entry that used it; keyboard arrows don't scroll. The rest is CSS `:has()` with selectors written out per key in `styles.css` (section 7b), so a **new key needs a line in the hover and relight lists there** (and in the link list if it has lines).
+- Positions: `--x`/`--y` are rem; the `<svg class="skill-links">` uses the same grid in px (rem × 16). Each link `<path>` has `k-key` classes for both ends. The map needs 34rem; narrower, it falls back to wrapped groups with no lines (a container query).
+
+## Header contours
+
+`assets/contours.svg` is a mask: its color doesn't matter. The lines take `--accent` at low opacity, so they follow the palette and dark mode. Print hides them.
+
 ## Entry pattern
 
 ```html
-<article class="entry">
+<article class="entry" data-skills="python sql">
   <div class="entry__head">
     <h3 class="entry__title">Title</h3>
     <!-- optional: <a class="entry__link" href="..." target="_blank" rel="noopener noreferrer">Source on GitHub</a> -->
@@ -68,7 +80,7 @@ Sections, top to bottom: Now, Experience, Projects, Skills, Education.
 ## Check before committing
 
 1. Reload the page in light and dark mode and at phone width.
-2. Confirm no new executable `<script>` was added beyond the Save as PDF one (the JSON-LD `application/ld+json` block in `<head>` is data and stays; keep it in sync with the visible content) and total size is still small (`du -sh` on the repo root files, excluding `.git`).
+2. Confirm no new executable `<script>` was added beyond the inline one at the end of `index.html` (the JSON-LD `application/ld+json` block in `<head>` is data and stays; keep it in sync with the visible content) and total size is still small (`du -sh` on the repo root files, excluding `.git`).
 3. Print preview (Ctrl+P) still fits one Letter page.
 4. Format with the Prettier command in the README (`--write`). CI rejects void tags that do not self-close: write `<br />`, not `<br>`.
 5. Commit with a conventional message, for example `content: add project X`.

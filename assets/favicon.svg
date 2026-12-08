@@ -2,11 +2,11 @@
   <!-- Colors match the bg and accent tokens in styles.css; dark values follow the system theme like the site.
        No double hyphens inside XML comments: they break the file. -->
   <style>
-    circle { fill: #f7f7f4; }
-    text { fill: #3343a3; }
+    circle { fill: #f6f7f3; }
+    text { fill: #1f5c4a; }
     @media (prefers-color-scheme: dark) {
-      circle { fill: #151821; }
-      text { fill: #a3b2ff; }
+      circle { fill: #121a17; }
+      text { fill: #86d1b4; }
     }
   </style>
   <circle cx="50" cy="50" r="50"/>

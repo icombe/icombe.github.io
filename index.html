@@ -11,8 +11,8 @@
     <link rel="canonical" href="https://icombe.github.io/" />
     <meta name="color-scheme" content="light dark" />
     <!-- Phone browser bar matches --bg in styles.css -->
-    <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151821" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121a17" media="(prefers-color-scheme: dark)" />
     <!-- Search Console ownership; keep or the property becomes unverified -->
     <meta name="google-site-verification" content="NBmGH43R4D7Zq2vAMaXI3ZFtsUIps-mzs1qPPYkmS1g" />
 
@@ -32,7 +32,7 @@
     <meta property="profile:last_name" content="Combe" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
 
     <!-- Structured data for search engines (schema.org Person) -->
@@ -78,7 +78,10 @@
       <div>
         <h1>Ian Combe</h1>
         <p class="role">
-          Integration Engineer in Denver, Colorado<span>Python, SQL and REST APIs</span>
+          Integration Engineer in Denver, Colorado<span
+            >I connect systems, ship the integrations through CI/CD, and fix them if they
+            break.</span
+          >
         </p>
         <nav aria-label="Profiles and contact">
           <a href="https://github.com/icombe" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -93,48 +96,39 @@
     </header>
 
     <main>
-      <!-- SECTION: Now (one sentence on current work; update the stamp when it changes) -->
-      <section class="section" aria-labelledby="now">
-        <h2 class="section__title" id="now">Now</h2>
-        <div class="section__body">
-          <p class="lede">
-            Integration Engineer at Sedna Inc (Aug 2026–present). I build data collectors,
-            integrations, and ticketing platform extensions that run in GitLab CI/CD.
-          </p>
-          <p class="stamp">Updated <time datetime="2026-12">December 2026</time></p>
-        </div>
-      </section>
-
       <!-- SECTION: Experience. One <article class="entry"> per role, newest first. -->
       <section class="section" aria-labelledby="experience">
         <h2 class="section__title" id="experience">Experience</h2>
         <div class="section__body">
-          <article class="entry">
+          <article class="entry" data-skills="python sql gitlab git linux claude contracts">
             <div class="entry__head">
               <h3 class="entry__title">Integration Engineer at Sedna Inc</h3>
               <span class="entry__date">Aug 2026–present</span>
             </div>
             <ul class="points">
               <li>
-                I build data collectors, integrations, and ticketing platform extensions that run in
-                GitLab CI/CD.
+                Build data collectors, integrations and ticketing platform extensions deployed
+                through GitLab CI/CD.
               </li>
-              <li>I trigger integration jobs and read job logs to troubleshoot failures.</li>
+              <li>Run integration jobs and diagnose failures from their job logs.</li>
             </ul>
           </article>
 
-          <article class="entry">
+          <article
+            class="entry"
+            data-skills="python sql fastapi rest react mysql sqlserver git linux agile scrumlead"
+          >
             <div class="entry__head">
-              <h3 class="entry__title">Qualcomm field session</h3>
+              <h3 class="entry__title">Qualcomm Field Session</h3>
               <span class="entry__date">Summer 2025</span>
             </div>
             <p class="entry__stack">FastAPI, Pydantic, MySQL, SQL Server, React</p>
             <ul class="points">
               <li>
-                A FastAPI backend with 5 REST endpoints and Pydantic validation over MySQL and SQL
-                Server, connected to a React frontend.
+                Built a FastAPI backend: 5 REST endpoints with Pydantic validation across MySQL and
+                SQL Server, serving a React frontend.
               </li>
-              <li>Scrum Lead for a 3&#8209;person team.</li>
+              <li>Led a 3&#8209;person team as Scrum Lead.</li>
             </ul>
           </article>
         </div>
@@ -144,7 +138,7 @@
       <section class="section" aria-labelledby="projects">
         <h2 class="section__title" id="projects">Projects</h2>
         <div class="section__body">
-          <article class="entry">
+          <article class="entry" data-skills="java git linux">
             <div class="entry__head">
               <h3 class="entry__title">Campus Service Desk</h3>
               <a
@@ -159,15 +153,15 @@
             <p class="entry__stack">Java 17, Maven, JUnit 5</p>
             <ul class="points">
               <li>
-                A command-line service desk with separate model, repository and service layers,
-                dependency injection and two repository backends.
+                Designed a layered command-line service desk (model, repository, service) with
+                dependency injection and two swappable repository backends.
               </li>
-              <li>51 JUnit 5 tests cover domain rules, services and repositories.</li>
-              <li>Written entirely by hand, for a deeper understanding of every layer.</li>
+              <li>51 JUnit 5 tests across domain rules, services and repositories.</li>
+              <li>Written entirely by hand, to understand every layer.</li>
             </ul>
           </article>
 
-          <article class="entry">
+          <article class="entry" data-skills="gdscript godot git linux claude agile feedback">
             <div class="entry__head">
               <h3 class="entry__title">Tipsy Taxi</h3>
               <a
@@ -179,17 +173,17 @@
               >
               <span class="entry__date">Spring 2026</span>
             </div>
-            <p class="entry__stack">Team project. Godot, GDScript</p>
+            <p class="entry__stack">Team project. Godot, GDScript, Claude Code</p>
             <ul class="points">
               <li>
-                An arcade driving game: controls, collisions, scoring, UI feedback and restart
+                Built an arcade driving game: controls, collisions, scoring, UI feedback and restart
                 states, tuned through playtesting.
               </li>
-              <li>Four-person team working in two-week sprints during my final semester.</li>
+              <li>Four-person team, two-week sprints, final semester.</li>
             </ul>
           </article>
 
-          <article class="entry">
+          <article class="entry" data-skills="typescript react rest git linux claude contracts">
             <div class="entry__head">
               <h3 class="entry__title">Market Signal Summarizer</h3>
               <a
@@ -201,29 +195,184 @@
               >
               <span class="entry__date">Fall 2025</span>
             </div>
-            <p class="entry__stack">Team project. React, TypeScript, REST APIs, OpenAI</p>
+            <p class="entry__stack">
+              Team project. React, TypeScript, REST APIs, OpenAI, Claude Code
+            </p>
             <ul class="points">
               <li>
-                Built the frontend: React and TypeScript components that display AI-generated market
-                summaries and signal data.
+                Built the React and TypeScript frontend for AI-generated market summaries and signal
+                data.
               </li>
               <li>
-                Integrated them with the backend APIs, working with backend teammates on the API
-                contracts.
+                Integrated it with the backend APIs, agreeing API contracts with the backend team.
               </li>
             </ul>
           </article>
         </div>
       </section>
 
-      <!-- SECTION: Skills (groups separated by semicolons) -->
+      <!-- SECTION: Skills. One radio per skill; its value is a key that entries list in
+           data-skills. Selecting a skill mutes the entries that did not use it; selecting
+           it again (or the hidden "No skill" radio) clears it (styles.css, section 7b).
+           --x/--y place each node on the map; print shows .skills-text instead. -->
       <section class="section" aria-labelledby="skills">
         <h2 class="section__title" id="skills">Skills</h2>
         <div class="section__body">
-          <p>
-            Python, Bash, SQL, Java, TypeScript; REST APIs, FastAPI; GitLab CI/CD, Linux, Git;
-            PostgreSQL, MySQL.
+          <p class="skills-text">
+            Python, SQL, Java, TypeScript, GDScript; FastAPI, REST APIs, React, Godot; MySQL, SQL
+            Server, PostgreSQL; GitLab CI/CD, Git, Linux; Claude Code; Agile/Scrum, Scrum Lead,
+            cross-team APIs, user feedback.
           </p>
+          <div class="skill-map" role="radiogroup" aria-labelledby="skills" style="--h: 16.25rem">
+            <input
+              class="skill-none"
+              type="radio"
+              name="skill"
+              id="skill-none"
+              value=""
+              aria-label="Show all (no skill selected)"
+              checked
+            />
+            <div class="skill-group" role="group" aria-labelledby="g-languages">
+              <span class="skill-group__name" id="g-languages" style="--x: 0rem; --y: 0rem"
+                >Languages</span
+              >
+              <span class="skill" style="--x: 0rem; --y: 1.625rem">
+                <input type="radio" name="skill" id="s-python" value="python" />
+                <label for="s-python">Python</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 0rem; --y: 3.25rem">
+                <input type="radio" name="skill" id="s-sql" value="sql" />
+                <label for="s-sql">SQL</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 0rem; --y: 4.875rem">
+                <input type="radio" name="skill" id="s-java" value="java" />
+                <label for="s-java">Java</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 0rem; --y: 6.5rem">
+                <input type="radio" name="skill" id="s-typescript" value="typescript" />
+                <label for="s-typescript">TypeScript</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 0rem; --y: 8.125rem">
+                <input type="radio" name="skill" id="s-gdscript" value="gdscript" />
+                <label for="s-gdscript">GDScript</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-frameworks">
+              <span class="skill-group__name" id="g-frameworks" style="--x: 8.75rem; --y: 0rem"
+                >Frameworks</span
+              >
+              <span class="skill" style="--x: 8.75rem; --y: 1.625rem">
+                <input type="radio" name="skill" id="s-fastapi" value="fastapi" />
+                <label for="s-fastapi">FastAPI</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 8.75rem; --y: 3.25rem">
+                <input type="radio" name="skill" id="s-rest" value="rest" />
+                <label for="s-rest">REST APIs</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 8.75rem; --y: 4.875rem">
+                <input type="radio" name="skill" id="s-react" value="react" />
+                <label for="s-react">React</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 8.75rem; --y: 6.5rem">
+                <input type="radio" name="skill" id="s-godot" value="godot" />
+                <label for="s-godot">Godot</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-data">
+              <span class="skill-group__name" id="g-data" style="--x: 17.5rem; --y: 0rem"
+                >Data</span
+              >
+              <span class="skill" style="--x: 17.5rem; --y: 1.625rem">
+                <input type="radio" name="skill" id="s-mysql" value="mysql" />
+                <label for="s-mysql">MySQL</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 17.5rem; --y: 3.25rem">
+                <input type="radio" name="skill" id="s-sqlserver" value="sqlserver" />
+                <label for="s-sqlserver">SQL Server</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 17.5rem; --y: 4.875rem">
+                <input type="radio" name="skill" id="s-postgresql" value="postgresql" />
+                <label for="s-postgresql">PostgreSQL</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-delivery">
+              <span class="skill-group__name" id="g-delivery" style="--x: 26.25rem; --y: 0rem"
+                >Delivery</span
+              >
+              <span class="skill" style="--x: 26.25rem; --y: 1.625rem">
+                <input type="radio" name="skill" id="s-gitlab" value="gitlab" />
+                <label for="s-gitlab">GitLab CI/CD</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 26.25rem; --y: 3.25rem">
+                <input type="radio" name="skill" id="s-git" value="git" />
+                <label for="s-git">Git</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 26.25rem; --y: 4.875rem">
+                <input type="radio" name="skill" id="s-linux" value="linux" />
+                <label for="s-linux">Linux</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-ai">
+              <span class="skill-group__name" id="g-ai" style="--x: 0rem; --y: 11.375rem"
+                >AI tooling</span
+              >
+              <span class="skill" style="--x: 0rem; --y: 13rem">
+                <input type="radio" name="skill" id="s-claude" value="claude" />
+                <label for="s-claude">Claude Code</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-teamwork">
+              <span class="skill-group__name" id="g-teamwork" style="--x: 8.75rem; --y: 11.375rem"
+                >Teamwork</span
+              >
+              <span class="skill" style="--x: 8.75rem; --y: 13rem">
+                <input type="radio" name="skill" id="s-agile" value="agile" />
+                <label for="s-agile">Agile/Scrum</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 8.75rem; --y: 14.625rem">
+                <input type="radio" name="skill" id="s-scrumlead" value="scrumlead" />
+                <label for="s-scrumlead">Scrum Lead</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 17.5rem; --y: 13rem">
+                <input type="radio" name="skill" id="s-contracts" value="contracts" />
+                <label for="s-contracts">Cross-team APIs</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 17.5rem; --y: 14.625rem">
+                <input type="radio" name="skill" id="s-feedback" value="feedback" />
+                <label for="s-feedback">User feedback</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <svg class="skill-links" viewBox="0 0 544 260" aria-hidden="true" focusable="false">
+              <path class="k-python k-fastapi" d="M107.2 39C122.4 39 122.4 39 137.6 39" />
+              <path class="k-fastapi k-rest" d="M137.6 39C123.2 39 123.2 65 137.6 65" />
+              <path class="k-fastapi k-mysql" d="M247.2 39C262.4 39 262.4 39 277.6 39" />
+              <path class="k-fastapi k-sqlserver" d="M247.2 39C262.4 39 262.4 65 277.6 65" />
+              <path class="k-typescript k-react" d="M107.2 117C122.4 117 122.4 91 137.6 91" />
+              <path class="k-react k-rest" d="M137.6 91C123.2 91 123.2 65 137.6 65" />
+              <path class="k-gdscript k-godot" d="M107.2 143C122.4 143 122.4 117 137.6 117" />
+            </svg>
+          </div>
         </div>
       </section>
 
@@ -240,7 +389,7 @@
     <footer class="site-footer">
       <div class="site-footer__body">
         <p>
-          © 2026 Ian Combe. Last updated <time datetime="2026-12-01">1 December 2026</time>.
+          © 2026 Ian Combe. Last updated <time datetime="2026-12-08">8 December 2026</time>.
           <a
             href="https://github.com/icombe/icombe.github.io"
             target="_blank"
@@ -253,11 +402,21 @@
     </footer>
 
     <!-- The only script: reveals the Save as PDF button and opens the print dialog,
-       which lays the page out as a one-page résumé (print rules in styles.css). -->
+       which lays the page out as a one-page résumé (print rules in styles.css),
+       and scrolls to the first matching entry when a skill is clicked. -->
     <script>
       const printButton = document.querySelector(".print-button");
       printButton.hidden = false;
       printButton.addEventListener("click", () => window.print());
+      // Clicking a skill scrolls to the first entry that used it (keyboard arrows don't).
+      document.querySelector(".skill-map").addEventListener("click", (e) => {
+        const node = e.detail ? e.target.closest(".skill") : null;
+        setTimeout(() => {
+          const skill = node?.querySelector(":checked");
+          const entry = skill && document.querySelector(`.entry[data-skills~="${skill.value}"]`);
+          entry?.scrollIntoView();
+        }, 400);
+      });
     </script>
   </body>
 </html>
