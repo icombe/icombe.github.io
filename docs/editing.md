@@ -2,13 +2,13 @@
 
 The site is plain files. No build step: save and reload.
 
-| File                        | What it holds                                                       |
-| --------------------------- | ------------------------------------------------------------------- |
-| `index.html`                | All content, in commented blocks                                    |
-| `styles.css`                | All styling. Tokens in section 1, dark mode in section 2            |
-| `404.html`                  | Not-found page (its home link stays in the same tab on purpose)     |
-| `assets/`                   | Headshot (`ian-combe.webp`), social image (`og.png`), `favicon.svg` |
-| `robots.txt`, `sitemap.xml` | Crawler hints; bump `<lastmod>` in the sitemap on content changes   |
+| File                        | What it holds                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------ |
+| `index.html`                | All content, in commented blocks                                                           |
+| `styles.css`                | All styling. Tokens in section 1, dark mode in section 2                                   |
+| `404.html`                  | Not-found page (its home link stays in the same tab on purpose)                            |
+| `assets/`                   | Headshot (`ian-combe.webp`), social image (`og.png`), `favicon.svg`, header `contours.svg` |
+| `robots.txt`, `sitemap.xml` | Crawler hints; bump `<lastmod>` in the sitemap on content changes                          |
 
 Preview: `python3 -m http.server 8000`, then open http://localhost:8000.
 
@@ -38,7 +38,7 @@ Each can be given to Claude as one prompt. Claude should read this file first.
 
 ## Section pattern
 
-Sections, top to bottom: Experience, Projects, Skills, Education.
+Sections in the HTML: Skills, Experience, Projects, Education. On wide screens Skills shows first as the stack map; on phones and in print, CSS `order` moves it after Projects as the plain text list.
 
 ```html
 <section class="section" aria-labelledby="ID">
@@ -47,10 +47,22 @@ Sections, top to bottom: Experience, Projects, Skills, Education.
 </section>
 ```
 
+## Skills map and highlighting
+
+The Skills section holds two versions of the same list: `.skills-text` (phones, print, screen readers) and the `svg.stack-map` (wide screens, `aria-hidden`). Keep them in sync.
+
+- Each map skill is a `<g class="node" data-skill="key">`. Each `<article class="entry">` lists the skills it used in `data-skills="key key"`.
+- Hovering a node fades entries without that key; hovering an entry lights its nodes. The selectors are written out per key in `styles.css` (section 7b), so a **new key needs its own lines there**. Nodes with no matching entry get no `data-skill`.
+- Draw a link in `.stack-map__links` only where one role or project on the page used both skills.
+
+## Header contours
+
+`assets/contours.svg` is a mask: its color doesn't matter. The lines take `--accent` at low opacity, so they follow the palette and dark mode. Print hides them.
+
 ## Entry pattern
 
 ```html
-<article class="entry">
+<article class="entry" data-skills="python sql">
   <div class="entry__head">
     <h3 class="entry__title">Title</h3>
     <!-- optional: <a class="entry__link" href="..." target="_blank" rel="noopener noreferrer">Source on GitHub</a> -->

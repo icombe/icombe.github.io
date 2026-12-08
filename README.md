@@ -8,16 +8,16 @@ Plain HTML and CSS. No framework and no build step. The only executable JavaScri
 
 ## Structure
 
-| Path                        | Purpose                                     |
-| --------------------------- | ------------------------------------------- |
-| `index.html`                | Page content, metadata and structured data  |
-| `styles.css`                | Layout, light and dark themes, print styles |
-| `404.html`                  | Not-found page                              |
-| `assets/`                   | Headshot, favicon and social preview image  |
-| `robots.txt`, `sitemap.xml` | Crawler files                               |
-| `docs/`                     | Editing guide and README screenshot         |
-| `.github/`                  | CI workflow and tool configs                |
-| `.editorconfig`             | Editor defaults                             |
+| Path                        | Purpose                                      |
+| --------------------------- | -------------------------------------------- |
+| `index.html`                | Page content, metadata and structured data   |
+| `styles.css`                | Layout, light and dark themes, print styles  |
+| `404.html`                  | Not-found page                               |
+| `assets/`                   | Headshot, favicon, social image, contour art |
+| `robots.txt`, `sitemap.xml` | Crawler files                                |
+| `docs/`                     | Editing guide and README screenshot          |
+| `.github/`                  | CI workflow and tool configs                 |
+| `.editorconfig`             | Editor defaults                              |
 
 ## Run locally
 
