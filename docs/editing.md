@@ -18,7 +18,6 @@ Preview: `python3 -m http.server 8000`, then open http://localhost:8000.
 - Every `<a>` has `target="_blank" rel="noopener noreferrer"`, except the 404 home link.
 - Four type sizes only (`--step-0` to `--step-3`). System fonts. No trackers. The only script is the Save as PDF one at the end of `index.html`; add no other.
 - Text contrast stays at or above 4.5:1 in light and dark.
-- Update the Now stamp (`<p class="stamp">`) when Now changes.
 - Update the footer's "Last updated" date (`<time datetime>` and its visible text) and the sitemap `<lastmod>` whenever content changes.
 - Total page weight stays under 300 KB.
 
@@ -29,7 +28,7 @@ Each can be given to Claude as one prompt. Claude should read this file first.
 | Change                   | Example prompt                                                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | Add a project            | "Add a project to Projects: name, date, stack, 2-3 bullets, optional link." Copy one `<article class="entry">`.                 |
-| Edit the current role    | "Update the Now section to say ..." Edit the `.lede` block and the `.stamp` month. Keep the Experience entry in step.           |
+| Edit the current role    | "Update the Sedna entry to say ..." Edit the first `<article class="entry">` in Experience.                                     |
 | Add or reorder a section | "Add a section called X after Skills." Copy a `<section class="section">`; keep the `aria-labelledby` and heading `id` matched. |
 | Change a color           | "Make the accent green." Edit `--accent` (light) and its dark value, then recheck contrast.                                     |
 | Change the font          | Edit `--font`. System stacks only (currently a serif stack).                                                                    |
@@ -39,7 +38,7 @@ Each can be given to Claude as one prompt. Claude should read this file first.
 
 ## Section pattern
 
-Sections, top to bottom: Now, Experience, Projects, Skills, Education.
+Sections, top to bottom: Experience, Projects, Skills, Education.
 
 ```html
 <section class="section" aria-labelledby="ID">
