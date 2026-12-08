@@ -154,6 +154,30 @@ a:focus-visible {
   margin-top: 1.25rem;
 }
 
+/* Front Range contours: a full-bleed layer behind the header. The SVG is only a
+   mask, so the lines take --accent and follow light/dark. */
+body {
+  overflow-x: clip;
+} /* the full-bleed layer must not add a horizontal scrollbar */
+.site-header {
+  position: relative;
+  isolation: isolate;
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -6rem calc(50% - 50vw) -2rem;
+  background: var(--accent);
+  opacity: 0.16;
+  mask:
+    url("/assets/contours.svg") right center / cover no-repeat,
+    linear-gradient(to right, transparent 25%, #000 75%),
+    linear-gradient(to bottom, #000 55%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
 /* 5. SECTIONS -----------------------------------------------------------
    Each section: a divider line on top, heading in the left column, content on the right. */
 .section {
@@ -287,6 +311,100 @@ a:focus-visible {
   border-radius: 2px;
 }
 
+/* Phones and print: Skills follows Projects. Wide screens lift it to the top as the map. */
+main {
+  display: flex;
+  flex-direction: column;
+}
+.section[aria-labelledby="skills"] {
+  order: 1;
+}
+.section[aria-labelledby="education"] {
+  order: 2;
+}
+
+/* 7b. STACK MAP ---------------------------------------------------------
+   Skills drawn as a small systems map (wide screens only). Hover a node and every
+   entry that used it stays lit while the rest fade; hover an entry and its nodes
+   light up. One rule per skill: add a line to each list when a skill gets a
+   data-skill. CSS only, no JavaScript. */
+.stack-map {
+  display: none;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font);
+}
+.stack-map__links path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  opacity: 0.45;
+}
+.stack-map__heads text {
+  fill: var(--muted);
+  font-size: 14px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+}
+.node {
+  color: var(--text);
+}
+.node text {
+  fill: currentColor;
+  font-size: 17px;
+}
+.node circle {
+  fill: var(--node-fill, var(--bg));
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.node[data-skill] {
+  cursor: pointer;
+}
+/* Lit node: hovered itself, or one of its entries is hovered */
+.node[data-skill]:hover,
+main:has(.entry[data-skills~="python"]:hover) .node[data-skill="python"],
+main:has(.entry[data-skills~="sql"]:hover) .node[data-skill="sql"],
+main:has(.entry[data-skills~="java"]:hover) .node[data-skill="java"],
+main:has(.entry[data-skills~="typescript"]:hover) .node[data-skill="typescript"],
+main:has(.entry[data-skills~="fastapi"]:hover) .node[data-skill="fastapi"],
+main:has(.entry[data-skills~="rest"]:hover) .node[data-skill="rest"],
+main:has(.entry[data-skills~="react"]:hover) .node[data-skill="react"],
+main:has(.entry[data-skills~="mysql"]:hover) .node[data-skill="mysql"],
+main:has(.entry[data-skills~="sqlserver"]:hover) .node[data-skill="sqlserver"],
+main:has(.entry[data-skills~="gitlab"]:hover) .node[data-skill="gitlab"] {
+  --node-fill: var(--accent);
+  color: var(--accent);
+}
+.entry {
+  transition: opacity 0.15s;
+}
+main:has(.node[data-skill="python"]:hover) .entry:not([data-skills~="python"]),
+main:has(.node[data-skill="sql"]:hover) .entry:not([data-skills~="sql"]),
+main:has(.node[data-skill="java"]:hover) .entry:not([data-skills~="java"]),
+main:has(.node[data-skill="typescript"]:hover) .entry:not([data-skills~="typescript"]),
+main:has(.node[data-skill="fastapi"]:hover) .entry:not([data-skills~="fastapi"]),
+main:has(.node[data-skill="rest"]:hover) .entry:not([data-skills~="rest"]),
+main:has(.node[data-skill="react"]:hover) .entry:not([data-skills~="react"]),
+main:has(.node[data-skill="mysql"]:hover) .entry:not([data-skills~="mysql"]),
+main:has(.node[data-skill="sqlserver"]:hover) .entry:not([data-skills~="sqlserver"]),
+main:has(.node[data-skill="gitlab"]:hover) .entry:not([data-skills~="gitlab"]) {
+  opacity: 0.3;
+}
+main:has(.node[data-skill="python"]:hover) .entry[data-skills~="python"] .entry__title,
+main:has(.node[data-skill="sql"]:hover) .entry[data-skills~="sql"] .entry__title,
+main:has(.node[data-skill="java"]:hover) .entry[data-skills~="java"] .entry__title,
+main:has(.node[data-skill="typescript"]:hover) .entry[data-skills~="typescript"] .entry__title,
+main:has(.node[data-skill="fastapi"]:hover) .entry[data-skills~="fastapi"] .entry__title,
+main:has(.node[data-skill="rest"]:hover) .entry[data-skills~="rest"] .entry__title,
+main:has(.node[data-skill="react"]:hover) .entry[data-skills~="react"] .entry__title,
+main:has(.node[data-skill="mysql"]:hover) .entry[data-skills~="mysql"] .entry__title,
+main:has(.node[data-skill="sqlserver"]:hover) .entry[data-skills~="sqlserver"] .entry__title,
+main:has(.node[data-skill="gitlab"]:hover) .entry[data-skills~="gitlab"] .entry__title {
+  color: var(--accent);
+}
+
 /* 8. RESPONSIVE ---------------------------------------------------------
    Wide screens: portrait and headings in the left column, everything else on one axis.
    Narrow: one column, headings stack above content. */
@@ -318,6 +436,9 @@ a:focus-visible {
   .section {
     align-items: baseline;
   } /* heading sits on the body's first line */
+  .section:has(.stack-map) {
+    align-items: start;
+  } /* the map has no text baseline; pin the heading to its top */
   .site-header {
     align-items: center;
     margin-bottom: 4rem;
@@ -329,6 +450,21 @@ a:focus-visible {
   .site-footer__body {
     grid-column: 2;
   } /* footer text shares the content edge */
+  .section[aria-labelledby="skills"] {
+    order: -1;
+  }
+  .stack-map {
+    display: block;
+  }
+  /* Text list stays for screen readers; the map is aria-hidden */
+  .skills-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 @media (max-width: 30rem) {
   :root {
@@ -439,4 +575,19 @@ a:focus-visible {
   .site-footer {
     display: none;
   } /* site metadata, not résumé content */
+  .section[aria-labelledby="skills"] {
+    order: 1;
+  }
+  .stack-map,
+  .site-header::before {
+    display: none;
+  }
+  .skills-text {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
 }

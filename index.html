@@ -96,11 +96,96 @@
     </header>
 
     <main>
+      <!-- SECTION: Skills. Wide screens show the stack map; phones, print and
+           screen readers get the text list. Map nodes and entries link by
+           data-skill / data-skills: hover one to light up the other (styles.css). -->
+      <section class="section" aria-labelledby="skills">
+        <h2 class="section__title" id="skills">Skills</h2>
+        <div class="section__body">
+          <p class="skills-text">
+            Python, Bash, SQL, Java, TypeScript; REST APIs, FastAPI; GitLab CI/CD, Linux, Git;
+            PostgreSQL, MySQL.
+          </p>
+          <svg class="stack-map" viewBox="0 0 560 188" aria-hidden="true">
+            <!-- Links: only where a role or project on this page used both -->
+            <g class="stack-map__links">
+              <path d="M72 43H154" />
+              <path d="M164 43V107" />
+              <path d="M236 43H294" />
+              <path d="M236 43C264 43 264 75 294 75" />
+              <path d="M104 139C132 139 132 107 154 107" />
+            </g>
+            <g class="stack-map__heads">
+              <text x="0" y="14">Languages</text>
+              <text x="160" y="14">APIs and UI</text>
+              <text x="300" y="14">Data</text>
+              <text x="440" y="14">Delivery</text>
+            </g>
+            <g class="node" data-skill="python">
+              <circle cx="4" cy="43" r="3.5" />
+              <text x="14" y="48">Python</text>
+            </g>
+            <g class="node" data-skill="sql">
+              <circle cx="4" cy="75" r="3.5" />
+              <text x="14" y="80">SQL</text>
+            </g>
+            <g class="node" data-skill="java">
+              <circle cx="4" cy="107" r="3.5" />
+              <text x="14" y="112">Java</text>
+            </g>
+            <g class="node" data-skill="typescript">
+              <circle cx="4" cy="139" r="3.5" />
+              <text x="14" y="144">TypeScript</text>
+            </g>
+            <g class="node">
+              <circle cx="4" cy="171" r="3.5" />
+              <text x="14" y="176">Bash</text>
+            </g>
+            <g class="node" data-skill="fastapi">
+              <circle cx="164" cy="43" r="3.5" />
+              <text x="174" y="48">FastAPI</text>
+            </g>
+            <g class="node" data-skill="rest">
+              <circle cx="164" cy="75" r="3.5" />
+              <text x="174" y="80">REST APIs</text>
+            </g>
+            <g class="node" data-skill="react">
+              <circle cx="164" cy="107" r="3.5" />
+              <text x="174" y="112">React</text>
+            </g>
+            <g class="node" data-skill="mysql">
+              <circle cx="304" cy="43" r="3.5" />
+              <text x="314" y="48">MySQL</text>
+            </g>
+            <g class="node" data-skill="sqlserver">
+              <circle cx="304" cy="75" r="3.5" />
+              <text x="314" y="80">SQL Server</text>
+            </g>
+            <g class="node">
+              <circle cx="304" cy="107" r="3.5" />
+              <text x="314" y="112">PostgreSQL</text>
+            </g>
+            <g class="node" data-skill="gitlab">
+              <circle cx="444" cy="43" r="3.5" />
+              <text x="454" y="48">GitLab CI/CD</text>
+            </g>
+            <g class="node">
+              <circle cx="444" cy="75" r="3.5" />
+              <text x="454" y="80">Git</text>
+            </g>
+            <g class="node">
+              <circle cx="444" cy="107" r="3.5" />
+              <text x="454" y="112">Linux</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
       <!-- SECTION: Experience. One <article class="entry"> per role, newest first. -->
       <section class="section" aria-labelledby="experience">
         <h2 class="section__title" id="experience">Experience</h2>
         <div class="section__body">
-          <article class="entry">
+          <article class="entry" data-skills="gitlab">
             <div class="entry__head">
               <h3 class="entry__title">Integration Engineer at Sedna Inc</h3>
               <span class="entry__date">Aug 2026–present</span>
@@ -114,7 +199,7 @@
             </ul>
           </article>
 
-          <article class="entry">
+          <article class="entry" data-skills="python sql fastapi rest react mysql sqlserver">
             <div class="entry__head">
               <h3 class="entry__title">Qualcomm Field Session</h3>
               <span class="entry__date">Summer 2025</span>
@@ -135,7 +220,7 @@
       <section class="section" aria-labelledby="projects">
         <h2 class="section__title" id="projects">Projects</h2>
         <div class="section__body">
-          <article class="entry">
+          <article class="entry" data-skills="java">
             <div class="entry__head">
               <h3 class="entry__title">Campus Service Desk</h3>
               <a
@@ -180,7 +265,7 @@
             </ul>
           </article>
 
-          <article class="entry">
+          <article class="entry" data-skills="typescript react rest">
             <div class="entry__head">
               <h3 class="entry__title">Market Signal Summarizer</h3>
               <a
@@ -203,17 +288,6 @@
               </li>
             </ul>
           </article>
-        </div>
-      </section>
-
-      <!-- SECTION: Skills (groups separated by semicolons) -->
-      <section class="section" aria-labelledby="skills">
-        <h2 class="section__title" id="skills">Skills</h2>
-        <div class="section__body">
-          <p>
-            Python, Bash, SQL, Java, TypeScript; REST APIs, FastAPI; GitLab CI/CD, Linux, Git;
-            PostgreSQL, MySQL.
-          </p>
         </div>
       </section>
 
