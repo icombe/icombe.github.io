@@ -408,14 +408,13 @@
       const printButton = document.querySelector(".print-button");
       printButton.hidden = false;
       printButton.addEventListener("click", () => window.print());
-      // Clicking a skill scrolls to the first entry that used it (keyboard arrows don't).
+      // Clicking a skill scrolls smoothly to the first entry that used it. Keyboard arrows
+      // (detail 0) don't scroll; a click that clears the skill targets "No skill" (value "").
       document.querySelector(".skill-map").addEventListener("click", (e) => {
-        const node = e.detail ? e.target.closest(".skill") : null;
-        setTimeout(() => {
-          const skill = node?.querySelector(":checked");
-          const entry = skill && document.querySelector(`.entry[data-skills~="${skill.value}"]`);
-          entry?.scrollIntoView();
-        }, 400);
+        const radio = e.detail ? (e.target.control ?? e.target) : null;
+        const key = radio?.value;
+        const entry = key ? document.querySelector(`.entry[data-skills~="${key}"]`) : null;
+        entry?.scrollIntoView(); // smooth via CSS scroll-behavior unless reduced motion
       });
     </script>
   </body>
