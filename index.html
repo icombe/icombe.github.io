@@ -408,13 +408,28 @@
       const printButton = document.querySelector(".print-button");
       printButton.hidden = false;
       printButton.addEventListener("click", () => window.print());
-      // Clicking a skill scrolls smoothly to the first entry that used it. Keyboard arrows
-      // (detail 0) don't scroll; a click that clears the skill targets "No skill" (value "").
+      // Clicking a skill glides (ease-in-out, 700 ms) to the first entry that used it.
+      // Keyboard arrows (detail 0) don't scroll; clearing a skill targets "No skill" (value "").
+      let glide = 0;
       document.querySelector(".skill-map").addEventListener("click", (e) => {
         const radio = e.detail ? (e.target.control ?? e.target) : null;
         const key = radio?.value;
         const entry = key ? document.querySelector(`.entry[data-skills~="${key}"]`) : null;
-        entry?.scrollIntoView(); // smooth via CSS scroll-behavior unless reduced motion
+        if (!entry) return;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return entry.scrollIntoView();
+        const margin = parseFloat(getComputedStyle(entry).scrollMarginTop) || 0;
+        const from = scrollY;
+        const to = entry.getBoundingClientRect().top + from - margin;
+        const id = ++glide; // a label click also clicks its radio; the newest glide wins
+        const start = performance.now();
+        const step = (now) => {
+          if (id !== glide) return;
+          const t = Math.min((now - start) / 700, 1);
+          const ease = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+          scrollTo({ top: from + (to - from) * ease, behavior: "instant" });
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
       });
     </script>
   </body>

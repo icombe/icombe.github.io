@@ -59,11 +59,6 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  } /* the skill click scrolls to its first entry */
-}
 
 body {
   margin: 0 auto;
