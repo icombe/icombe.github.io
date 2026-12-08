@@ -413,12 +413,24 @@ main:has(.entry[data-skills~="feedback"]:hover) label:has([value="feedback"]) {
 .skill-picker input:checked {
   background: var(--accent);
 }
-/* Fade every entry once anything is ticked, then relight each entry that used a ticked skill */
-.entry {
-  transition: opacity 0.15s;
+@supports not selector(:has(a)) {
+  .skill-picker input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+} /* the label ring above needs :has() */
+@media (forced-colors: active) {
+  .skill-picker input:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
 }
+/* Mute every entry once anything is ticked, then relight each entry that used a ticked skill.
+   Muting recolours to --muted (AA contrast) rather than lowering opacity, which fails AA. */
 main:has(.skill-picker :checked) .entry {
-  opacity: 0.5;
+  --text: var(--muted);
+  --accent: var(--muted);
+  color: var(--muted);
 }
 main:has([value="python"]:checked) .entry[data-skills~="python"],
 main:has([value="sql"]:checked) .entry[data-skills~="sql"],
@@ -439,8 +451,10 @@ main:has([value="agile"]:checked) .entry[data-skills~="agile"],
 main:has([value="scrumlead"]:checked) .entry[data-skills~="scrumlead"],
 main:has([value="contracts"]:checked) .entry[data-skills~="contracts"],
 main:has([value="feedback"]:checked) .entry[data-skills~="feedback"] {
+  --text: inherit;
+  --accent: inherit;
   --title: var(--accent);
-  opacity: 1;
+  color: var(--text);
 }
 .entry__title {
   color: var(--title, var(--text));
@@ -536,8 +550,7 @@ main:has([value="feedback"]:checked) .entry[data-skills~="feedback"] {
 /* Motion: the link underline fade is the only transition */
 @media (prefers-reduced-motion: reduce) {
   a,
-  .print-button,
-  .entry {
+  .print-button {
     transition: none;
   }
 }
@@ -632,9 +645,11 @@ main:has([value="feedback"]:checked) .entry[data-skills~="feedback"] {
   .skills-text {
     display: block;
   }
-  .entry {
-    opacity: 1 !important;
-  } /* a ticked skill must not print faded entries */
+  main .entry {
+    --text: inherit !important;
+    --accent: inherit !important;
+    color: var(--text) !important;
+  } /* a ticked skill must not print muted entries */
   .entry__title {
     color: var(--text);
   }
