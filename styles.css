@@ -8,13 +8,13 @@
 :root {
   color-scheme: light dark;
 
-  /* Color (light): neutral paper, blue-black ink, indigo fountain-pen accent.
+  /* Color (light): green-grey paper, green-black ink, spruce accent.
      Dark overrides in section 2. */
-  --bg: #f7f7f4;
-  --text: #1b1d26;
-  --muted: #575b68;
-  --accent: #3343a3;
-  --rule: #dcdde3; /* decorative dividers only, never text */
+  --bg: #f6f7f3;
+  --text: #17201c;
+  --muted: #535c57;
+  --accent: #1f5c4a;
+  --rule: #d9ddd8; /* decorative dividers only, never text */
 
   /* Type: four sizes, no more */
   --step-0: 0.875rem; /* stack lines, links row, footer */
@@ -42,11 +42,11 @@
    Follows the visitor's system setting. Keep contrast at or above 4.5:1 for text. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #151821; /* blue night, not black */
-    --text: #e7e8ef;
-    --muted: #a4a8b8;
-    --accent: #a3b2ff; /* periwinkle: the indigo ink lifted for dark paper */
-    --rule: #2b2f3d;
+    --bg: #121a17; /* forest night, not black */
+    --text: #e5ebe8;
+    --muted: #a1ada7;
+    --accent: #86d1b4; /* mint: the spruce lifted for dark paper */
+    --rule: #26322d;
   }
 }
 
@@ -171,7 +171,7 @@ a:focus-visible {
 .section__title {
   color: var(--accent);
 }
-/* Accent mark: a short indigo segment where each divider begins */
+/* Accent mark: a short spruce segment where each divider begins */
 .section::before {
   content: "";
   position: absolute;
@@ -215,7 +215,7 @@ a:focus-visible {
   margin: 0 0 0.625rem;
 }
 
-/* Points: short lines with an indigo dash, easier to scan than a paragraph */
+/* Points: short lines with a spruce dash, easier to scan than a paragraph */
 .points {
   margin: 0;
   padding: 0;
