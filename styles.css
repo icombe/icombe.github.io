@@ -314,98 +314,159 @@ body {
   border-radius: 2px;
 }
 
-/* Phones and print: Skills follows Projects. Wide screens lift it to the top as the map. */
-main {
-  display: flex;
-  flex-direction: column;
-}
-.section[aria-labelledby="skills"] {
-  order: 1;
-}
-.section[aria-labelledby="education"] {
-  order: 2;
-}
-
-/* 7b. STACK MAP ---------------------------------------------------------
-   Skills drawn as a small systems map (wide screens only). Hover a node and every
-   entry that used it stays lit while the rest fade; hover an entry and its nodes
-   light up. One rule per skill: add a line to each list when a skill gets a
-   data-skill. CSS only, no JavaScript. */
-.stack-map {
+/* 7b. SKILL PICKER ------------------------------------------------------
+   Each skill is a real checkbox. Tick one or more and every entry that used any
+   of them stays lit while the rest fade; hover an entry and its skills light up.
+   One selector per key in each list below: a new key needs a line in both.
+   CSS only, no JavaScript; "Clear selection" is a native form reset. */
+.skills-text {
   display: none;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  font-family: var(--font);
+} /* print only; on screen the picker is the list */
+.skill-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
 }
-.stack-map__links path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.25;
-  opacity: 0.45;
+.skill-picker__hint,
+.skill-picker__clear {
+  grid-column: 1 / -1;
 }
-.stack-map__heads text {
-  fill: var(--muted);
-  font-size: 14px;
+.skill-picker__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--step-0);
+}
+.skill-picker fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.skill-picker legend {
+  padding: 0;
+  color: var(--muted);
   font-variant-caps: all-small-caps;
   letter-spacing: 0.04em;
 }
-.node {
-  color: var(--text);
+.skill-picker label,
+.skill-picker__plain {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: fit-content;
+  padding: 0.2rem 0;
+  line-height: var(--leading-tight);
 }
-.node text {
-  fill: currentColor;
-  font-size: 17px;
-}
-.node circle {
-  fill: var(--node-fill, var(--bg));
-  stroke: var(--accent);
-  stroke-width: 1.5;
-}
-.node[data-skill] {
+.skill-picker label {
   cursor: pointer;
 }
-/* Lit node: hovered itself, or one of its entries is hovered */
-.node[data-skill]:hover,
-main:has(.entry[data-skills~="python"]:hover) .node[data-skill="python"],
-main:has(.entry[data-skills~="sql"]:hover) .node[data-skill="sql"],
-main:has(.entry[data-skills~="java"]:hover) .node[data-skill="java"],
-main:has(.entry[data-skills~="typescript"]:hover) .node[data-skill="typescript"],
-main:has(.entry[data-skills~="fastapi"]:hover) .node[data-skill="fastapi"],
-main:has(.entry[data-skills~="rest"]:hover) .node[data-skill="rest"],
-main:has(.entry[data-skills~="react"]:hover) .node[data-skill="react"],
-main:has(.entry[data-skills~="mysql"]:hover) .node[data-skill="mysql"],
-main:has(.entry[data-skills~="sqlserver"]:hover) .node[data-skill="sqlserver"],
-main:has(.entry[data-skills~="gitlab"]:hover) .node[data-skill="gitlab"] {
-  --node-fill: var(--accent);
+/* The checkbox drawn as a map node: hollow ring, filled when ticked */
+.skill-picker input {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 0;
+  border: 1.5px solid var(--accent);
+  margin-top: 0.5em; /* centers the ring on the first line when a label wraps */
+  border-radius: 50%;
+  background: var(--bg);
+  appearance: none;
+  cursor: pointer;
+}
+.skill-picker__plain::before {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: 0.5em;
+  border: 1.5px dotted var(--muted);
+  border-radius: 50%;
+} /* listed, but no entry on this page to point to */
+.skill-picker label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.skill-picker label:hover,
+.skill-picker label:has(:checked),
+main:has(.entry[data-skills~="python"]:hover) label:has([value="python"]),
+main:has(.entry[data-skills~="sql"]:hover) label:has([value="sql"]),
+main:has(.entry[data-skills~="java"]:hover) label:has([value="java"]),
+main:has(.entry[data-skills~="typescript"]:hover) label:has([value="typescript"]),
+main:has(.entry[data-skills~="gdscript"]:hover) label:has([value="gdscript"]),
+main:has(.entry[data-skills~="fastapi"]:hover) label:has([value="fastapi"]),
+main:has(.entry[data-skills~="rest"]:hover) label:has([value="rest"]),
+main:has(.entry[data-skills~="react"]:hover) label:has([value="react"]),
+main:has(.entry[data-skills~="godot"]:hover) label:has([value="godot"]),
+main:has(.entry[data-skills~="mysql"]:hover) label:has([value="mysql"]),
+main:has(.entry[data-skills~="sqlserver"]:hover) label:has([value="sqlserver"]),
+main:has(.entry[data-skills~="gitlab"]:hover) label:has([value="gitlab"]),
+main:has(.entry[data-skills~="git"]:hover) label:has([value="git"]),
+main:has(.entry[data-skills~="linux"]:hover) label:has([value="linux"]),
+main:has(.entry[data-skills~="claude"]:hover) label:has([value="claude"]),
+main:has(.entry[data-skills~="agile"]:hover) label:has([value="agile"]),
+main:has(.entry[data-skills~="scrumlead"]:hover) label:has([value="scrumlead"]),
+main:has(.entry[data-skills~="contracts"]:hover) label:has([value="contracts"]),
+main:has(.entry[data-skills~="feedback"]:hover) label:has([value="feedback"]) {
   color: var(--accent);
 }
+.skill-picker input:checked {
+  background: var(--accent);
+}
+/* Fade every entry once anything is ticked, then relight each entry that used a ticked skill */
 .entry {
   transition: opacity 0.15s;
 }
-main:has(.node[data-skill="python"]:hover) .entry:not([data-skills~="python"]),
-main:has(.node[data-skill="sql"]:hover) .entry:not([data-skills~="sql"]),
-main:has(.node[data-skill="java"]:hover) .entry:not([data-skills~="java"]),
-main:has(.node[data-skill="typescript"]:hover) .entry:not([data-skills~="typescript"]),
-main:has(.node[data-skill="fastapi"]:hover) .entry:not([data-skills~="fastapi"]),
-main:has(.node[data-skill="rest"]:hover) .entry:not([data-skills~="rest"]),
-main:has(.node[data-skill="react"]:hover) .entry:not([data-skills~="react"]),
-main:has(.node[data-skill="mysql"]:hover) .entry:not([data-skills~="mysql"]),
-main:has(.node[data-skill="sqlserver"]:hover) .entry:not([data-skills~="sqlserver"]),
-main:has(.node[data-skill="gitlab"]:hover) .entry:not([data-skills~="gitlab"]) {
+main:has(.skill-picker :checked) .entry {
   opacity: 0.5;
 }
-main:has(.node[data-skill="python"]:hover) .entry[data-skills~="python"] .entry__title,
-main:has(.node[data-skill="sql"]:hover) .entry[data-skills~="sql"] .entry__title,
-main:has(.node[data-skill="java"]:hover) .entry[data-skills~="java"] .entry__title,
-main:has(.node[data-skill="typescript"]:hover) .entry[data-skills~="typescript"] .entry__title,
-main:has(.node[data-skill="fastapi"]:hover) .entry[data-skills~="fastapi"] .entry__title,
-main:has(.node[data-skill="rest"]:hover) .entry[data-skills~="rest"] .entry__title,
-main:has(.node[data-skill="react"]:hover) .entry[data-skills~="react"] .entry__title,
-main:has(.node[data-skill="mysql"]:hover) .entry[data-skills~="mysql"] .entry__title,
-main:has(.node[data-skill="sqlserver"]:hover) .entry[data-skills~="sqlserver"] .entry__title,
-main:has(.node[data-skill="gitlab"]:hover) .entry[data-skills~="gitlab"] .entry__title {
+main:has([value="python"]:checked) .entry[data-skills~="python"],
+main:has([value="sql"]:checked) .entry[data-skills~="sql"],
+main:has([value="java"]:checked) .entry[data-skills~="java"],
+main:has([value="typescript"]:checked) .entry[data-skills~="typescript"],
+main:has([value="gdscript"]:checked) .entry[data-skills~="gdscript"],
+main:has([value="fastapi"]:checked) .entry[data-skills~="fastapi"],
+main:has([value="rest"]:checked) .entry[data-skills~="rest"],
+main:has([value="react"]:checked) .entry[data-skills~="react"],
+main:has([value="godot"]:checked) .entry[data-skills~="godot"],
+main:has([value="mysql"]:checked) .entry[data-skills~="mysql"],
+main:has([value="sqlserver"]:checked) .entry[data-skills~="sqlserver"],
+main:has([value="gitlab"]:checked) .entry[data-skills~="gitlab"],
+main:has([value="git"]:checked) .entry[data-skills~="git"],
+main:has([value="linux"]:checked) .entry[data-skills~="linux"],
+main:has([value="claude"]:checked) .entry[data-skills~="claude"],
+main:has([value="agile"]:checked) .entry[data-skills~="agile"],
+main:has([value="scrumlead"]:checked) .entry[data-skills~="scrumlead"],
+main:has([value="contracts"]:checked) .entry[data-skills~="contracts"],
+main:has([value="feedback"]:checked) .entry[data-skills~="feedback"] {
+  --title: var(--accent);
+  opacity: 1;
+}
+.entry__title {
+  color: var(--title, var(--text));
+}
+/* Styled like the footer's Save as PDF link; shown only while something is ticked */
+.skill-picker__clear {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--accent);
+  font: inherit;
+  font-size: var(--step-0);
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  text-underline-offset: 0.22em;
+}
+.skill-picker__clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.skill-picker:not(:has(:checked)) .skill-picker__clear {
+  visibility: hidden;
 }
 
 /* 8. RESPONSIVE ---------------------------------------------------------
@@ -439,9 +500,6 @@ main:has(.node[data-skill="gitlab"]:hover) .entry[data-skills~="gitlab"] .entry_
   .section {
     align-items: baseline;
   } /* heading sits on the body's first line */
-  .section:has(.stack-map) {
-    align-items: start;
-  } /* the map has no text baseline; pin the heading to its top */
   .site-header {
     align-items: center;
     margin-bottom: 4rem;
@@ -453,20 +511,8 @@ main:has(.node[data-skill="gitlab"]:hover) .entry[data-skills~="gitlab"] .entry_
   .site-footer__body {
     grid-column: 2;
   } /* footer text shares the content edge */
-  .section[aria-labelledby="skills"] {
-    order: -1;
-  }
-  .stack-map {
-    display: block;
-  }
-  /* Text list stays for screen readers; the map is aria-hidden */
-  .skills-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .skill-picker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 30rem) {
@@ -490,7 +536,8 @@ main:has(.node[data-skill="gitlab"]:hover) .entry[data-skills~="gitlab"] .entry_
 /* Motion: the link underline fade is the only transition */
 @media (prefers-reduced-motion: reduce) {
   a,
-  .print-button {
+  .print-button,
+  .entry {
     transition: none;
   }
 }
@@ -578,19 +625,17 @@ main:has(.node[data-skill="gitlab"]:hover) .entry[data-skills~="gitlab"] .entry_
   .site-footer {
     display: none;
   } /* site metadata, not résumé content */
-  .section[aria-labelledby="skills"] {
-    order: 1;
-  }
-  .stack-map,
+  .skill-picker,
   .site-header::before {
     display: none;
   }
   .skills-text {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
+    display: block;
+  }
+  .entry {
+    opacity: 1 !important;
+  } /* a ticked skill must not print faded entries */
+  .entry__title {
+    color: var(--text);
   }
 }

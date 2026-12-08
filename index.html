@@ -32,7 +32,7 @@
     <meta property="profile:last_name" content="Combe" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
 
     <!-- Structured data for search engines (schema.org Person) -->
@@ -96,96 +96,11 @@
     </header>
 
     <main>
-      <!-- SECTION: Skills. Wide screens show the stack map; phones, print and
-           screen readers get the text list. Map nodes and entries link by
-           data-skill / data-skills: hover one to light up the other (styles.css). -->
-      <section class="section" aria-labelledby="skills">
-        <h2 class="section__title" id="skills">Skills</h2>
-        <div class="section__body">
-          <p class="skills-text">
-            Python, Bash, SQL, Java, TypeScript; REST APIs, FastAPI; GitLab CI/CD, Linux, Git;
-            PostgreSQL, MySQL.
-          </p>
-          <svg class="stack-map" viewBox="0 0 560 188" aria-hidden="true">
-            <!-- Links: only where a role or project on this page used both -->
-            <g class="stack-map__links">
-              <path d="M72 43H154" />
-              <path d="M164 43V107" />
-              <path d="M236 43H294" />
-              <path d="M236 43C264 43 264 75 294 75" />
-              <path d="M104 139C132 139 132 107 154 107" />
-            </g>
-            <g class="stack-map__heads">
-              <text x="0" y="14">Languages</text>
-              <text x="160" y="14">APIs and UI</text>
-              <text x="300" y="14">Data</text>
-              <text x="440" y="14">Delivery</text>
-            </g>
-            <g class="node" data-skill="python">
-              <circle cx="4" cy="43" r="3.5" />
-              <text x="14" y="48">Python</text>
-            </g>
-            <g class="node" data-skill="sql">
-              <circle cx="4" cy="75" r="3.5" />
-              <text x="14" y="80">SQL</text>
-            </g>
-            <g class="node" data-skill="java">
-              <circle cx="4" cy="107" r="3.5" />
-              <text x="14" y="112">Java</text>
-            </g>
-            <g class="node" data-skill="typescript">
-              <circle cx="4" cy="139" r="3.5" />
-              <text x="14" y="144">TypeScript</text>
-            </g>
-            <g class="node">
-              <circle cx="4" cy="171" r="3.5" />
-              <text x="14" y="176">Bash</text>
-            </g>
-            <g class="node" data-skill="fastapi">
-              <circle cx="164" cy="43" r="3.5" />
-              <text x="174" y="48">FastAPI</text>
-            </g>
-            <g class="node" data-skill="rest">
-              <circle cx="164" cy="75" r="3.5" />
-              <text x="174" y="80">REST APIs</text>
-            </g>
-            <g class="node" data-skill="react">
-              <circle cx="164" cy="107" r="3.5" />
-              <text x="174" y="112">React</text>
-            </g>
-            <g class="node" data-skill="mysql">
-              <circle cx="304" cy="43" r="3.5" />
-              <text x="314" y="48">MySQL</text>
-            </g>
-            <g class="node" data-skill="sqlserver">
-              <circle cx="304" cy="75" r="3.5" />
-              <text x="314" y="80">SQL Server</text>
-            </g>
-            <g class="node">
-              <circle cx="304" cy="107" r="3.5" />
-              <text x="314" y="112">PostgreSQL</text>
-            </g>
-            <g class="node" data-skill="gitlab">
-              <circle cx="444" cy="43" r="3.5" />
-              <text x="454" y="48">GitLab CI/CD</text>
-            </g>
-            <g class="node">
-              <circle cx="444" cy="75" r="3.5" />
-              <text x="454" y="80">Git</text>
-            </g>
-            <g class="node">
-              <circle cx="444" cy="107" r="3.5" />
-              <text x="454" y="112">Linux</text>
-            </g>
-          </svg>
-        </div>
-      </section>
-
       <!-- SECTION: Experience. One <article class="entry"> per role, newest first. -->
       <section class="section" aria-labelledby="experience">
         <h2 class="section__title" id="experience">Experience</h2>
         <div class="section__body">
-          <article class="entry" data-skills="gitlab">
+          <article class="entry" data-skills="gitlab git linux claude">
             <div class="entry__head">
               <h3 class="entry__title">Integration Engineer at Sedna Inc</h3>
               <span class="entry__date">Aug 2026–present</span>
@@ -199,7 +114,10 @@
             </ul>
           </article>
 
-          <article class="entry" data-skills="python sql fastapi rest react mysql sqlserver">
+          <article
+            class="entry"
+            data-skills="python sql fastapi rest react mysql sqlserver git linux agile scrumlead"
+          >
             <div class="entry__head">
               <h3 class="entry__title">Qualcomm Field Session</h3>
               <span class="entry__date">Summer 2025</span>
@@ -220,7 +138,7 @@
       <section class="section" aria-labelledby="projects">
         <h2 class="section__title" id="projects">Projects</h2>
         <div class="section__body">
-          <article class="entry" data-skills="java">
+          <article class="entry" data-skills="java git linux">
             <div class="entry__head">
               <h3 class="entry__title">Campus Service Desk</h3>
               <a
@@ -243,7 +161,7 @@
             </ul>
           </article>
 
-          <article class="entry">
+          <article class="entry" data-skills="gdscript godot git linux claude agile feedback">
             <div class="entry__head">
               <h3 class="entry__title">Tipsy Taxi</h3>
               <a
@@ -255,7 +173,7 @@
               >
               <span class="entry__date">Spring 2026</span>
             </div>
-            <p class="entry__stack">Team project. Godot, GDScript</p>
+            <p class="entry__stack">Team project. Godot, GDScript, Claude Code</p>
             <ul class="points">
               <li>
                 Built an arcade driving game: controls, collisions, scoring, UI feedback and restart
@@ -265,7 +183,7 @@
             </ul>
           </article>
 
-          <article class="entry" data-skills="typescript react rest">
+          <article class="entry" data-skills="typescript react rest git linux claude contracts">
             <div class="entry__head">
               <h3 class="entry__title">Market Signal Summarizer</h3>
               <a
@@ -277,7 +195,9 @@
               >
               <span class="entry__date">Fall 2025</span>
             </div>
-            <p class="entry__stack">Team project. React, TypeScript, REST APIs, OpenAI</p>
+            <p class="entry__stack">
+              Team project. React, TypeScript, REST APIs, OpenAI, Claude Code
+            </p>
             <ul class="points">
               <li>
                 Built the React and TypeScript frontend for AI-generated market summaries and signal
@@ -288,6 +208,66 @@
               </li>
             </ul>
           </article>
+        </div>
+      </section>
+
+      <!-- SECTION: Skills. Each checkbox value is a key; entries list their keys in
+           data-skills. Ticking skills fades the entries that used none of them
+           (styles.css, section 7b). Print shows .skills-text instead. -->
+      <section class="section" aria-labelledby="skills">
+        <h2 class="section__title" id="skills">Skills</h2>
+        <div class="section__body">
+          <p class="skills-text">
+            Python, SQL, Java, TypeScript, GDScript; FastAPI, REST APIs, React, Godot; MySQL, SQL
+            Server, PostgreSQL; GitLab CI/CD, Git, Linux; Claude Code; Agile and Scrum, Scrum Lead,
+            cross-team API contracts, user feedback.
+          </p>
+          <!-- The form only exists so "Clear selection" can reset it; nothing is submitted. -->
+          <!-- [html-validate-disable-next wcag/h32] -->
+          <form class="skill-picker" aria-describedby="skills-hint">
+            <p class="skill-picker__hint" id="skills-hint">
+              Select skills to highlight the roles and projects that used them.
+            </p>
+            <fieldset>
+              <legend>Languages</legend>
+              <label><input type="checkbox" value="python" />Python</label>
+              <label><input type="checkbox" value="sql" />SQL</label>
+              <label><input type="checkbox" value="java" />Java</label>
+              <label><input type="checkbox" value="typescript" />TypeScript</label>
+              <label><input type="checkbox" value="gdscript" />GDScript</label>
+            </fieldset>
+            <fieldset>
+              <legend>Frameworks</legend>
+              <label><input type="checkbox" value="fastapi" />FastAPI</label>
+              <label><input type="checkbox" value="rest" />REST APIs</label>
+              <label><input type="checkbox" value="react" />React</label>
+              <label><input type="checkbox" value="godot" />Godot</label>
+            </fieldset>
+            <fieldset>
+              <legend>Data</legend>
+              <label><input type="checkbox" value="mysql" />MySQL</label>
+              <label><input type="checkbox" value="sqlserver" />SQL Server</label>
+              <span class="skill-picker__plain">PostgreSQL</span>
+            </fieldset>
+            <fieldset>
+              <legend>Delivery</legend>
+              <label><input type="checkbox" value="gitlab" />GitLab CI/CD</label>
+              <label><input type="checkbox" value="git" />Git</label>
+              <label><input type="checkbox" value="linux" />Linux</label>
+            </fieldset>
+            <fieldset>
+              <legend>AI orchestration</legend>
+              <label><input type="checkbox" value="claude" />Claude Code</label>
+            </fieldset>
+            <fieldset>
+              <legend>Teamwork</legend>
+              <label><input type="checkbox" value="agile" />Agile and Scrum</label>
+              <label><input type="checkbox" value="scrumlead" />Scrum Lead</label>
+              <label><input type="checkbox" value="contracts" />Cross-team API contracts</label>
+              <label><input type="checkbox" value="feedback" />User feedback</label>
+            </fieldset>
+            <button type="reset" class="skill-picker__clear">Clear selection</button>
+          </form>
         </div>
       </section>
 
