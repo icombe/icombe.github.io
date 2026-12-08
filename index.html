@@ -100,7 +100,7 @@
       <section class="section" aria-labelledby="experience">
         <h2 class="section__title" id="experience">Experience</h2>
         <div class="section__body">
-          <article class="entry" data-skills="gitlab git linux claude">
+          <article class="entry" data-skills="python sql gitlab git linux claude contracts">
             <div class="entry__head">
               <h3 class="entry__title">Integration Engineer at Sedna Inc</h3>
               <span class="entry__date">Aug 2026–present</span>
@@ -211,9 +211,10 @@
         </div>
       </section>
 
-      <!-- SECTION: Skills. Each checkbox value is a key; entries list their keys in
-           data-skills. Ticking skills mutes the entries that used none of them
-           (styles.css, section 7b). Print shows .skills-text instead. -->
+      <!-- SECTION: Skills. One radio per skill; its value is a key that entries list in
+           data-skills. Selecting a skill mutes the entries that did not use it; selecting
+           it again (or the hidden "No skill" radio) clears it (styles.css, section 7b).
+           --x/--y place each node on the map; print shows .skills-text instead. -->
       <section class="section" aria-labelledby="skills">
         <h2 class="section__title" id="skills">Skills</h2>
         <div class="section__body">
@@ -222,57 +223,156 @@
             Server, PostgreSQL; GitLab CI/CD, Git, Linux; Claude Code; Agile and Scrum, Scrum Lead,
             cross-team API contracts, user feedback.
           </p>
-          <!-- The form only exists so "Clear selection" can reset it; nothing is submitted. -->
-          <!-- [html-validate-disable-next wcag/h32] -->
-          <form
-            class="skill-picker"
-            role="group"
-            aria-labelledby="skills"
-            aria-describedby="skills-hint"
-          >
-            <p class="skill-picker__hint" id="skills-hint">
-              Select skills to highlight the roles and projects that used them.
-            </p>
-            <fieldset>
-              <legend>Languages</legend>
-              <label><input type="checkbox" value="python" />Python</label>
-              <label><input type="checkbox" value="sql" />SQL</label>
-              <label><input type="checkbox" value="java" />Java</label>
-              <label><input type="checkbox" value="typescript" />TypeScript</label>
-              <label><input type="checkbox" value="gdscript" />GDScript</label>
-            </fieldset>
-            <fieldset>
-              <legend>Frameworks</legend>
-              <label><input type="checkbox" value="fastapi" />FastAPI</label>
-              <label><input type="checkbox" value="rest" />REST APIs</label>
-              <label><input type="checkbox" value="react" />React</label>
-              <label><input type="checkbox" value="godot" />Godot</label>
-            </fieldset>
-            <fieldset>
-              <legend>Data</legend>
-              <label><input type="checkbox" value="mysql" />MySQL</label>
-              <label><input type="checkbox" value="sqlserver" />SQL Server</label>
-              <span class="skill-picker__plain">PostgreSQL</span>
-            </fieldset>
-            <fieldset>
-              <legend>Delivery</legend>
-              <label><input type="checkbox" value="gitlab" />GitLab CI/CD</label>
-              <label><input type="checkbox" value="git" />Git</label>
-              <label><input type="checkbox" value="linux" />Linux</label>
-            </fieldset>
-            <fieldset>
-              <legend>AI orchestration</legend>
-              <label><input type="checkbox" value="claude" />Claude Code</label>
-            </fieldset>
-            <fieldset>
-              <legend>Teamwork</legend>
-              <label><input type="checkbox" value="agile" />Agile and Scrum</label>
-              <label><input type="checkbox" value="scrumlead" />Scrum Lead</label>
-              <label><input type="checkbox" value="contracts" />Cross-team API contracts</label>
-              <label><input type="checkbox" value="feedback" />User feedback</label>
-            </fieldset>
-            <button type="reset" class="skill-picker__clear">Clear selection</button>
-          </form>
+          <div class="skill-map" role="radiogroup" aria-labelledby="skills" style="--h: 16.25rem">
+            <input
+              class="skill-none"
+              type="radio"
+              name="skill"
+              id="skill-none"
+              value=""
+              aria-label="No skill"
+              checked
+            />
+            <div class="skill-group" role="group" aria-labelledby="g-languages">
+              <span class="skill-group__name" id="g-languages" style="--x: 0rem; --y: 0rem"
+                >Languages</span
+              >
+              <span class="skill" style="--x: 0rem; --y: 1.625rem">
+                <input type="radio" name="skill" id="s-python" value="python" />
+                <label for="s-python">Python</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 0rem; --y: 3.25rem">
+                <input type="radio" name="skill" id="s-sql" value="sql" />
+                <label for="s-sql">SQL</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 0rem; --y: 4.875rem">
+                <input type="radio" name="skill" id="s-java" value="java" />
+                <label for="s-java">Java</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 0rem; --y: 6.5rem">
+                <input type="radio" name="skill" id="s-typescript" value="typescript" />
+                <label for="s-typescript">TypeScript</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 0rem; --y: 8.125rem">
+                <input type="radio" name="skill" id="s-gdscript" value="gdscript" />
+                <label for="s-gdscript">GDScript</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-frameworks">
+              <span class="skill-group__name" id="g-frameworks" style="--x: 8.75rem; --y: 0rem"
+                >Frameworks</span
+              >
+              <span class="skill" style="--x: 8.75rem; --y: 1.625rem">
+                <input type="radio" name="skill" id="s-fastapi" value="fastapi" />
+                <label for="s-fastapi">FastAPI</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 8.75rem; --y: 3.25rem">
+                <input type="radio" name="skill" id="s-rest" value="rest" />
+                <label for="s-rest">REST APIs</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 8.75rem; --y: 4.875rem">
+                <input type="radio" name="skill" id="s-react" value="react" />
+                <label for="s-react">React</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 8.75rem; --y: 6.5rem">
+                <input type="radio" name="skill" id="s-godot" value="godot" />
+                <label for="s-godot">Godot</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-data">
+              <span class="skill-group__name" id="g-data" style="--x: 17.5rem; --y: 0rem"
+                >Data</span
+              >
+              <span class="skill" style="--x: 17.5rem; --y: 1.625rem">
+                <input type="radio" name="skill" id="s-mysql" value="mysql" />
+                <label for="s-mysql">MySQL</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 17.5rem; --y: 3.25rem">
+                <input type="radio" name="skill" id="s-sqlserver" value="sqlserver" />
+                <label for="s-sqlserver">SQL Server</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 17.5rem; --y: 4.875rem">
+                <input type="radio" name="skill" id="s-postgresql" value="postgresql" />
+                <label for="s-postgresql">PostgreSQL</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-delivery">
+              <span class="skill-group__name" id="g-delivery" style="--x: 26.25rem; --y: 0rem"
+                >Delivery</span
+              >
+              <span class="skill" style="--x: 26.25rem; --y: 1.625rem">
+                <input type="radio" name="skill" id="s-gitlab" value="gitlab" />
+                <label for="s-gitlab">GitLab CI/CD</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 26.25rem; --y: 3.25rem">
+                <input type="radio" name="skill" id="s-git" value="git" />
+                <label for="s-git">Git</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 26.25rem; --y: 4.875rem">
+                <input type="radio" name="skill" id="s-linux" value="linux" />
+                <label for="s-linux">Linux</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-ai">
+              <span class="skill-group__name" id="g-ai" style="--x: 0rem; --y: 11.375rem"
+                >AI orchestration</span
+              >
+              <span class="skill" style="--x: 0rem; --y: 13rem">
+                <input type="radio" name="skill" id="s-claude" value="claude" />
+                <label for="s-claude">Claude Code</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <div class="skill-group" role="group" aria-labelledby="g-teamwork">
+              <span class="skill-group__name" id="g-teamwork" style="--x: 8.75rem; --y: 11.375rem"
+                >Teamwork</span
+              >
+              <span class="skill" style="--x: 8.75rem; --y: 13rem">
+                <input type="radio" name="skill" id="s-agile" value="agile" />
+                <label for="s-agile">Agile and Scrum</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 8.75rem; --y: 14.625rem">
+                <input type="radio" name="skill" id="s-scrumlead" value="scrumlead" />
+                <label for="s-scrumlead">Scrum Lead</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 17.5rem; --y: 13rem">
+                <input type="radio" name="skill" id="s-contracts" value="contracts" />
+                <label for="s-contracts">Cross-team API contracts</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+              <span class="skill" style="--x: 17.5rem; --y: 14.625rem">
+                <input type="radio" name="skill" id="s-feedback" value="feedback" />
+                <label for="s-feedback">User feedback</label>
+                <label class="skill__off" for="skill-none" aria-hidden="true"></label>
+              </span>
+            </div>
+            <svg class="skill-links" viewBox="0 0 544 260" aria-hidden="true" focusable="false">
+              <path class="k-python k-fastapi" d="M107.2 39C122.4 39 122.4 39 137.6 39" />
+              <path class="k-fastapi k-rest" d="M137.6 39C123.2 39 123.2 65 137.6 65" />
+              <path class="k-fastapi k-mysql" d="M247.2 39C262.4 39 262.4 39 277.6 39" />
+              <path class="k-fastapi k-sqlserver" d="M247.2 39C262.4 39 262.4 65 277.6 65" />
+              <path class="k-typescript k-react" d="M107.2 117C122.4 117 122.4 91 137.6 91" />
+              <path class="k-react k-rest" d="M137.6 91C123.2 91 123.2 65 137.6 65" />
+              <path class="k-gdscript k-godot" d="M107.2 143C122.4 143 122.4 117 137.6 117" />
+            </svg>
+          </div>
         </div>
       </section>
 
