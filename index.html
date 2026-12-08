@@ -408,15 +408,33 @@
       const printButton = document.querySelector(".print-button");
       printButton.hidden = false;
       printButton.addEventListener("click", () => window.print());
-      // Clicking a skill scrolls to the first entry that used it (keyboard arrows don't).
+      // Clicking a skill glides (ease-in-out, 700 ms; 250 ms under reduced motion) to the first entry that used it.
+      // Keyboard arrows (detail 0) don't scroll; clearing a skill targets "No skill" (value "").
+      let glide = 0;
       document.querySelector(".skill-map").addEventListener("click", (e) => {
-        const node = e.detail ? e.target.closest(".skill") : null;
-        setTimeout(() => {
-          const skill = node?.querySelector(":checked");
-          const entry = skill && document.querySelector(`.entry[data-skills~="${skill.value}"]`);
-          entry?.scrollIntoView();
-        }, 400);
+        const radio = e.detail ? (e.target.control ?? e.target) : null;
+        const key = radio?.value;
+        const entry = key ? document.querySelector(`.entry[data-skills~="${key}"]`) : null;
+        if (!entry) return;
+        const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 700;
+        const margin = parseFloat(getComputedStyle(entry).scrollMarginTop) || 0;
+        const from = scrollY;
+        const to = entry.getBoundingClientRect().top + from - margin;
+        const id = ++glide; // a label click also clicks its radio; the newest glide wins
+        const start = performance.now();
+        const step = (now) => {
+          if (id !== glide) return;
+          const t = Math.min(Math.max(0, (now - start) / ms), 1);
+          const ease = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+          scrollTo(0, from + (to - from) * ease);
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
       });
+      // The reader's own wheel, touch or key scrolling stops a glide in progress.
+      for (const type of ["wheel", "touchstart", "keydown"]) {
+        addEventListener(type, () => glide++, { passive: true });
+      }
     </script>
   </body>
 </html>
