@@ -4,7 +4,7 @@ Source for Ian Combe's one-page portfolio: https://icombe.github.io/
 
 ![Screenshot of the home page in dark mode](docs/screenshot.png)
 
-Plain HTML and CSS. No framework and no build step. The only executable JavaScript is a short inline script for the Save as PDF button.
+Plain HTML and CSS. No framework and no build step. The only executable JavaScript is a short inline script: the Save as PDF button, and a scroll to the first matching entry when a skill is clicked. The page works without it.
 
 ## Structure
 

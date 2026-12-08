@@ -79,7 +79,7 @@
         <h1>Ian Combe</h1>
         <p class="role">
           Integration Engineer in Denver, Colorado<span
-            >I connect systems, ship the integrations through CI/CD, and fix them when they
+            >I connect systems, ship the integrations through CI/CD, and fix them if they
             break.</span
           >
         </p>
@@ -220,8 +220,8 @@
         <div class="section__body">
           <p class="skills-text">
             Python, SQL, Java, TypeScript, GDScript; FastAPI, REST APIs, React, Godot; MySQL, SQL
-            Server, PostgreSQL; GitLab CI/CD, Git, Linux; Claude Code; Agile and Scrum, Scrum Lead,
-            cross-team API contracts, user feedback.
+            Server, PostgreSQL; GitLab CI/CD, Git, Linux; Claude Code; Agile/Scrum, Scrum Lead,
+            cross-team APIs, user feedback.
           </p>
           <div class="skill-map" role="radiogroup" aria-labelledby="skills" style="--h: 16.25rem">
             <input
@@ -330,7 +330,7 @@
             </div>
             <div class="skill-group" role="group" aria-labelledby="g-ai">
               <span class="skill-group__name" id="g-ai" style="--x: 0rem; --y: 11.375rem"
-                >AI orchestration</span
+                >AI tooling</span
               >
               <span class="skill" style="--x: 0rem; --y: 13rem">
                 <input type="radio" name="skill" id="s-claude" value="claude" />
@@ -344,7 +344,7 @@
               >
               <span class="skill" style="--x: 8.75rem; --y: 13rem">
                 <input type="radio" name="skill" id="s-agile" value="agile" />
-                <label for="s-agile">Agile and Scrum</label>
+                <label for="s-agile">Agile/Scrum</label>
                 <label class="skill__off" for="skill-none" aria-hidden="true"></label>
               </span>
               <span class="skill" style="--x: 8.75rem; --y: 14.625rem">
@@ -354,7 +354,7 @@
               </span>
               <span class="skill" style="--x: 17.5rem; --y: 13rem">
                 <input type="radio" name="skill" id="s-contracts" value="contracts" />
-                <label for="s-contracts">Cross-team API contracts</label>
+                <label for="s-contracts">Cross-team APIs</label>
                 <label class="skill__off" for="skill-none" aria-hidden="true"></label>
               </span>
               <span class="skill" style="--x: 17.5rem; --y: 14.625rem">
@@ -402,11 +402,21 @@
     </footer>
 
     <!-- The only script: reveals the Save as PDF button and opens the print dialog,
-       which lays the page out as a one-page résumé (print rules in styles.css). -->
+       which lays the page out as a one-page résumé (print rules in styles.css),
+       and scrolls to the first matching entry when a skill is clicked. -->
     <script>
       const printButton = document.querySelector(".print-button");
       printButton.hidden = false;
       printButton.addEventListener("click", () => window.print());
+      // Clicking a skill scrolls to the first entry that used it (keyboard arrows don't).
+      document.querySelector(".skill-map").addEventListener("click", (e) => {
+        const node = e.detail ? e.target.closest(".skill") : null;
+        setTimeout(() => {
+          const skill = node?.querySelector(":checked");
+          const entry = skill && document.querySelector(`.entry[data-skills~="${skill.value}"]`);
+          entry?.scrollIntoView();
+        }, 400);
+      });
     </script>
   </body>
 </html>

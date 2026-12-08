@@ -59,6 +59,11 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  } /* the skill click scrolls to its first entry */
+}
 
 body {
   margin: 0 auto;
@@ -492,6 +497,7 @@ main:has(#s-sqlserver:checked) .k-sqlserver {
    Muting recolours to --muted (AA contrast) rather than lowering opacity, which fails AA. */
 .entry {
   color: var(--text);
+  scroll-margin-top: var(--section-space);
 }
 main:has(.skill-none:not(:checked)) .entry {
   --text: var(--muted);
