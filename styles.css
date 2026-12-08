@@ -433,7 +433,7 @@ main:has(.entry[data-skills~="feedback"]:hover) .skill:has([value="feedback"]) {
   color: var(--accent);
 }
 /* While a skill is selected, the other skills grey out like the entries */
-.skill-map:has(.skill-none:not(:checked)) .skill:not(:has(:checked)) {
+.skill-map:has(.skill-none:not(:checked)) .skill:not(:has(:checked), :hover) {
   --accent: var(--muted);
   color: var(--muted);
 }
